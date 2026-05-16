@@ -1,0 +1,367 @@
+/* ==================
+   READER PAGE
+================== */
+
+.reader-page {
+  background: #0b0b0f;
+  min-height: 100vh;
+  position: relative;
+  transition: all 0.4s ease;
+  color: white;
+}
+
+/* ==================
+   PROGRESS BAR
+================== */
+
+.reader-progress-ribbon {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(255,255,255,0.05);
+  z-index: 999;
+}
+
+.reader-progress-ribbon .fill {
+  height: 100%;
+  background: linear-gradient(to right, #7c3aed, #c084fc);
+}
+
+/* ==================
+   TOPBAR
+================== */
+
+.reader-topbar {
+  position: sticky;
+  top: 0;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 1rem 2rem;
+
+  background: rgba(10,10,10,0.75);
+
+  backdrop-filter: blur(18px);
+
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+
+  z-index: 100;
+
+  transition: 0.4s;
+}
+
+.reader-back {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  color: white;
+
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.reader-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+/* ==================
+   BUTTONS
+================== */
+
+.ctrl-btn,
+.font-size-controls button {
+
+  width: 34px;
+  height: 34px;
+
+  border-radius: 8px;
+
+  border: 1px solid transparent;
+
+  background: rgba(255,255,255,0.04);
+
+  color: #bdbdbd;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+
+  transition: 0.25s;
+}
+
+.ctrl-btn:hover,
+.font-size-controls button:hover {
+
+  background: rgba(124,58,237,0.18);
+
+  color: white;
+
+  transform: translateY(-1px);
+}
+
+.ctrl-btn.active,
+.font-size-controls button.active {
+
+  background: rgba(124,58,237,0.25);
+
+  border: 1px solid rgba(168,85,247,0.4);
+
+  color: #d8b4fe;
+}
+
+.font-size-controls {
+  display: flex;
+  gap: 0.4rem;
+}
+
+/* ==================
+   MAIN
+================== */
+
+.reader-main {
+  max-width: 760px;
+
+  margin: auto;
+
+  padding: 4rem 2rem 7rem;
+
+  transition: 0.4s;
+}
+
+.chapter-eyebrow {
+
+  color: #a855f7;
+
+  font-size: 0.7rem;
+
+  letter-spacing: 0.2em;
+
+  font-weight: 700;
+}
+
+.reader-book-title {
+
+  font-size: 3rem;
+
+  margin: 1rem 0;
+
+  line-height: 1.1;
+}
+
+.reader-meta {
+
+  display: flex;
+
+  gap: 0.6rem;
+
+  color: #9b9b9b;
+
+  font-size: 0.9rem;
+}
+
+.reader-body {
+
+  margin-top: 3rem;
+
+  line-height: 1.9;
+
+  color: #e2e2e2;
+}
+
+.reader-body p {
+  margin-bottom: 1.8rem;
+}
+
+.reader-body blockquote {
+
+  margin: 3rem 0;
+
+  font-size: 1.4rem;
+
+  line-height: 1.6;
+
+  text-align: center;
+
+  color: #d8b4fe;
+
+  font-style: italic;
+}
+
+/* ==================
+   NAV
+================== */
+
+.chapter-nav {
+
+  margin-top: 5rem;
+
+  padding-top: 2rem;
+
+  border-top: 1px solid rgba(255,255,255,0.06);
+
+  display: flex;
+
+  justify-content: space-between;
+}
+
+.chapter-nav-item {
+
+  display: flex;
+
+  flex-direction: column;
+
+  cursor: pointer;
+}
+
+.nav-dir {
+
+  font-size: 0.7rem;
+
+  letter-spacing: 0.15em;
+
+  color: #a855f7;
+
+  margin-bottom: 0.5rem;
+}
+
+.nav-ch-title {
+
+  color: #d0d0d0;
+
+  font-size: 1.1rem;
+}
+
+/* ==================
+   FLOAT BUTTONS
+================== */
+
+.reader-floats {
+
+  position: fixed;
+
+  right: 2rem;
+
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 0.6rem;
+}
+
+.float-arrow {
+
+  width: 40px;
+  height: 40px;
+
+  border-radius: 10px;
+
+  background: rgba(255,255,255,0.05);
+
+  border: 1px solid rgba(255,255,255,0.06);
+
+  color: #bdbdbd;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+
+  transition: 0.25s;
+}
+
+.float-arrow:hover {
+
+  background: rgba(124,58,237,0.2);
+
+  color: white;
+}
+
+/* ==================
+   BLUE LIGHT
+================== */
+
+.blue-light {
+
+  background: #15120d;
+
+  filter:
+    sepia(20%)
+    brightness(95%);
+}
+
+.blue-light .reader-body,
+.blue-light .reader-book-title,
+.blue-light p,
+.blue-light span {
+
+  color: #f5deb3;
+}
+
+/* ==================
+   FOCUS MODE
+================== */
+
+.focus-mode .reader-topbar {
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  transform: translateY(-100%);
+}
+
+.focus-mode .reader-floats {
+
+  opacity: 0;
+
+  pointer-events: none;
+}
+
+.focus-mode .reader-progress-ribbon {
+  opacity: 0;
+}
+
+.focus-mode .reader-main {
+
+  max-width: 900px;
+
+  padding-top: 5rem;
+}
+
+/* ==================
+   RESPONSIVE
+================== */
+
+@media (max-width: 768px) {
+
+  .reader-main {
+    padding: 3rem 1.2rem 5rem;
+  }
+
+  .reader-book-title {
+    font-size: 2.2rem;
+  }
+
+  .reader-floats {
+    display: none;
+  }
+
+  .chapter-nav {
+    flex-direction: column;
+    gap: 2rem;
+  }
+}
